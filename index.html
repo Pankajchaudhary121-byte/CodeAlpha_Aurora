@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Aurora Calc - A modern smart calculator">
+    <title>AURORA CALC | Smart Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/mathjs@14.0.1/lib/browser/math.js"></script>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">A</div>
+                <span>AURORA<span class="logo-light">CALC</span></span>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <button class="nav-item active" id="basic-tab">
+                <span>▦</span> Calculator
+            </button>
+
+            <button class="nav-item" id="scientific-tab">
+                <span>⌘</span> Scientific
+            </button>
+
+            <button class="nav-item" id="history-tab">
+                <span>◷</span> History
+            </button>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-label">PREFERENCES</div>
+
+                <button class="nav-item" id="theme-btn">
+                    <span id="theme-icon">☼</span>
+                    Change Theme
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <div class="breadcrumb">WORKSPACE / CALCULATOR</div>
+                    <h2 id="page-title">Calculator</h2>
+                </div>
+
+                <div class="top-actions">
+                    <span class="status">
+                        <span class="status-dot"></span>
+                        SYSTEM READY
+                    </span>
+
+                    <button class="icon-btn" id="copy-btn" title="Copy result">
+                        ▢
+                    </button>
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME -->
+
+            <section class="welcome">
+
+                <div>
+                    <span class="eyebrow">PRECISION MEETS SIMPLICITY</span>
+
+                    <h1>Calculate smarter.<br>
+                        <span>Create more.</span>
+                    </h1>
+
+                    <p>
+                        Your numbers, your space, your way.
+                        Experience a smarter way to calculate.
+                    </p>
+                </div>
+
+                <div class="welcome-decoration">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="orbit-center">✳</div>
+                </div>
+
+            </section>
+
+
+            <!-- DASHBOARD -->
+
+            <section class="dashboard">
+
+                <!-- CALCULATOR -->
+
+                <div class="calculator-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <span class="eyebrow">CALCULATION PANEL</span>
+                            <h3>Workspace</h3>
+                        </div>
+
+                        <span class="mode-badge" id="mode-label">
+                            STANDARD
+                        </span>
+                    </div>
+
+
+                    <!-- DISPLAY -->
+
+                    <div class="display">
+
+                        <div class="display-top">
+                            <span>EXPRESSION</span>
+                            <span id="angle-label">DEG</span>
+                        </div>
+
+                        <div id="expression" class="expression">
+                            0
+                        </div>
+
+                        <div class="display-result">
+                            <span>RESULT</span>
+                            <strong id="result">0</strong>
+                        </div>
+
+                    </div>
+
+
+                    <!-- SCIENTIFIC BUTTONS -->
+
+                    <div class="scientific-grid" id="scientific-grid">
+
+                        <button data-value="sin(">sin</button>
+                        <button data-value="cos(">cos</button>
+                        <button data-value="tan(">tan</button>
+                        <button data-value="sqrt(">√</button>
+                        <button data-value="log10(">log</button>
+                        <button data-value="log(">ln</button>
+
+                        <button data-value="^">xʸ</button>
+                        <button data-value="pi">π</button>
+                        <button data-value="e">e</button>
+                        <button data-value="!">x!</button>
+                        <button data-value="(">(</button>
+                        <button data-value=")">)</button>
+
+                    </div>
+
+
+                    <!-- STANDARD KEYPAD -->
+
+                    <div class="keypad">
+
+                        <button class="key clear" data-action="clear">AC</button>
+                        <button class="key utility" data-action="delete">DEL</button>
+                        <button class="key utility" data-action="percent">%</button>
+                        <button class="key operator" data-value="/">÷</button>
+
+                        <button class="key" data-value="7">7</button>
+                        <button class="key" data-value="8">8</button>
+                        <button class="key" data-value="9">9</button>
+                        <button class="key operator" data-value="*">×</button>
+
+                        <button class="key" data-value="4">4</button>
+                        <button class="key" data-value="5">5</button>
+                        <button class="key" data-value="6">6</button>
+                        <button class="key operator" data-value="-">−</button>
+
+                        <button class="key" data-value="1">1</button>
+                        <button class="key" data-value="2">2</button>
+                        <button class="key" data-value="3">3</button>
+                        <button class="key operator" data-value="+">+</button>
+
+                        <button class="key utility" data-action="sign">±</button>
+                        <button class="key" data-value="0">0</button>
+                        <button class="key" data-action="decimal">.</button>
+                        <button class="key equals" data-action="calculate">=</button>
+
+                    </div>
+                </div>
+
+
+                <!-- RIGHT PANEL -->
+
+                <aside class="right-panel">
+
+                    <div class="insight-card">
+
+                        <span class="eyebrow">DAILY INSPIRATION</span>
+
+                        <div class="insight-icon">✧</div>
+
+                        <h3>Think beyond<br>the numbers.</h3>
+
+                        <p>
+                            Every great discovery starts
+                            with a question.
+                        </p>
+
+                        <div class="insight-footer">
+                            AURORA / 001
+                        </div>
+
+                    </div>
+
+
+                    <div class="history-card">
+
+                        <div class="history-heading">
+                            <div>
+                                <span class="eyebrow">YOUR ACTIVITY</span>
+                                <h3>Recent History</h3>
+                            </div>
+
+                            <button id="clear-history" class="text-btn">
+                                Clear
+                            </button>
+                        </div>
+
+                        <div id="history-list" class="history-list">
+                            <p class="empty">
+                                Your calculations will appear here.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="tip-card">
+                        <span>⌨</span>
+                        <div>
+                            <strong>Quick tip</strong>
+                            <p>Press Enter to calculate and Esc to reset.</p>
+                        </div>
+                    </div>
+
+                </aside>
+
+            </section>
+
+
+            <footer class="footer">
+                <span>© 2026 AURORA CALC</span>
+                <span>BUILT FOR CLARITY & PRECISION</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
