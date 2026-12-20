@@ -29,6 +29,4 @@ built using HTML, CSS and JavaScript.
 2. Open index.html in your browser.
 3. Start calculating!
 
-## Developer
 
-Created as an independent front-end development project.
