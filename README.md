@@ -1,5 +1,5 @@
 
-# AURORA CALC
+# AURORA 
 
 A modern, responsive and feature-rich calculator
 built using HTML, CSS and JavaScript.
